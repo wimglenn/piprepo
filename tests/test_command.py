@@ -2,7 +2,7 @@ import boto3
 import os
 import pytest
 import sys
-from moto import mock_s3
+from moto import mock_aws
 from piprepo import command
 from piprepo.utils import get_project_name_from_file
 from .test_s3 import assert_s3_bucket_contents
@@ -45,7 +45,7 @@ def test_dir_sync(tempindex):
             assert package in f.read()
 
 
-@mock_s3
+@mock_aws
 def test_s3_sync(tempindex):
     conn = boto3.resource("s3")
     bucket = conn.create_bucket(Bucket='piprepo')

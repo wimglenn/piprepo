@@ -1,7 +1,7 @@
 import boto3
 import os
 from botocore.exceptions import ClientError
-from moto import mock_s3
+from moto import mock_aws
 from piprepo.models import S3Index
 from piprepo.utils import get_project_name_from_file
 from .conftest import PACKAGES
@@ -22,7 +22,7 @@ def assert_s3_bucket_contents(conn, bucket, prefix=''):
         assert package.encode() in package_index_obj.get()['Body'].read()
 
 
-@mock_s3
+@mock_aws
 def assert_s3_sync(source, destination):
     conn = boto3.resource("s3")
     bucket = conn.create_bucket(Bucket='piprepo')
